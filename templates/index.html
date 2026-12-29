@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Look Twice: phishing awareness</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Look twice before you click</h1>
+  <p>Practise spotting phishing emails and links.</p>
+  <nav>
+    <button data-tab="learn">Examples</button>
+    <button data-tab="check">Check</button>
+    <button data-tab="quiz">Quiz</button>
+    <button data-tab="results">Results</button>
+  </nav>
+</header>
+<main>
+  <section id="learn">
+    <h2>Warning signs</h2>
+    <ul>
+      <li>Urgency or threats that rush you.</li>
+      <li>A sender or link domain that is slightly wrong.</li>
+      <li>Requests for passwords, OTPs, money or gift cards.</li>
+    </ul>
+    <div id="examples"></div>
+  </section>
+  <section id="check" hidden>
+    <h2>Check a link</h2>
+    <p>The address is analysed as text and never opened.</p>
+    <form id="urlForm">
+      <input name="url" aria-label="URL" placeholder="http://paypa1-login.example.xyz" required>
+      <button>Check link</button>
+    </form>
+    <div id="urlResult" aria-live="polite"></div>
+    <h2>Check an email</h2>
+    <form id="emailForm">
+      <input name="sender" aria-label="Sender" placeholder="Sender address">
+      <input name="subject" aria-label="Subject" placeholder="Subject">
+      <textarea name="body" aria-label="Body" placeholder="Email text (remove personal details)" rows="6" required></textarea>
+      <button>Check email</button>
+    </form>
+    <div id="emailResult" aria-live="polite"></div>
+  </section>
+  <section id="quiz" hidden>
+    <h2>Phishing or safe?</h2>
+    <form id="quizForm"><div id="questions"></div><button>Submit answers</button></form>
+    <div id="review" aria-live="polite"></div>
+  </section>
+  <section id="results" hidden>
+    <h2>Your results</h2>
+    <div id="dashboard"></div>
+  </section>
+</main>
+</body>
+</html>
